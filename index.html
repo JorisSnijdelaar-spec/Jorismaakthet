@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joris maakt het · websites en AI voor ondernemers</title>
-<meta name="description" content="Websites en slimme AI hulp voor ondernemers. Zonder gedoe en zonder vakjargon.">
+<title>Joris maakt het · websites, social media en AI voor ondernemers</title>
+<meta name="description" content="Websites, social media en slimme AI hulp voor ondernemers. Zonder gedoe en zonder vakjargon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -61,9 +61,9 @@
   .tags { display: flex; flex-wrap: wrap; gap: 12px; }
   .tags span { background: var(--papier-donker); padding: 10px 18px; border-radius: 999px; font-weight: 500; }
 
-  .diensten { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .dienst { background: var(--papier-donker); padding: 36px; border-radius: 6px; }
-  .dienst h3 { font-size: 30px; margin-bottom: 12px; }
+  .diensten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .dienst { background: var(--papier-donker); padding: 32px; border-radius: 6px; }
+  .dienst h3 { font-size: 28px; margin-bottom: 12px; }
   .dienst p { color: var(--grijs); margin-bottom: 18px; }
   .dienst ul { list-style: none; }
   .dienst li { padding: 8px 0; border-top: 1px solid var(--lijn); }
@@ -94,6 +94,9 @@
   footer { border-top: 1px solid var(--lijn); padding: 32px 0; font-size: 15px; color: var(--grijs); }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
+  @media (max-width: 1000px) and (min-width: 761px) {
+    .diensten { grid-template-columns: 1fr 1fr; }
+  }
   @media (max-width: 760px) {
     body { font-size: 17px; }
     .hero { padding: 40px 0 64px; }
@@ -116,7 +119,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>Minder gedoe, <em>meer tijd voor je vak.</em></h1>
-    <p>Ik maak websites en kijk waar AI jouw werk makkelijker kan maken. Voor ondernemers die liever met hun vak bezig zijn dan met techniek.</p>
+    <p>Ik maak websites, help met je social media en kijk waar AI jouw werk makkelijker kan maken. Voor ondernemers die liever met hun vak bezig zijn dan met techniek.</p>
     <div class="knoppen">
       <a class="knop vol" href="#contact">Plan een kop koffie</a>
       <a class="knop rand" href="#werkwijze">Hoe het werkt</a>
@@ -138,7 +141,7 @@
 <section>
   <div class="wrap">
     <div class="label">Wat ik doe</div>
-    <h2>Twee dingen, allebei zonder gedoe.</h2>
+    <h2>Drie dingen, allemaal zonder gedoe.</h2>
     <div class="diensten">
       <div class="dienst">
         <h3>Je website</h3>
@@ -147,6 +150,15 @@
           <li>Werkt op elke telefoon</li>
           <li>Jouw domeinnaam, op jouw naam</li>
           <li>Aanpassingen snel geregeld</li>
+        </ul>
+      </div>
+      <div class="dienst">
+        <h3>Je social media</h3>
+        <p>Geen tijd of zin om te posten? Bij de koffie kijken we samen waar je tegenaan loopt en wat ik voor je kan doen.</p>
+        <ul>
+          <li>Samen kijken wat bij jouw zaak past</li>
+          <li>Hulp precies waar jij die nodig hebt</li>
+          <li>Van een paar tips tot het hele beheer</li>
         </ul>
       </div>
       <div class="dienst">
@@ -175,12 +187,12 @@
       <div class="stap">
         <div class="nr">2</div>
         <h3>Ik bouw</h3>
-        <p>Je ziet snel een eerste versie van je site of oplossing. Wat niet bevalt, pas ik aan tot het klopt.</p>
+        <p>Je ziet snel een eerste versie van je site, posts of oplossing. Wat niet bevalt, pas ik aan tot het klopt.</p>
       </div>
       <div class="stap">
         <div class="nr">3</div>
         <h3>Aan de slag</h3>
-        <p>Je site gaat live of je gaat werken met je nieuwe hulpmiddel. Ik leg uit hoe alles werkt, in gewone taal.</p>
+        <p>Je site gaat live, je socials gaan draaien of je gaat werken met je nieuwe hulpmiddel. Ik leg uit hoe alles werkt, in gewone taal.</p>
       </div>
     </div>
   </div>
