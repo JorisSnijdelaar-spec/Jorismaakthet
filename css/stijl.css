@@ -194,6 +194,8 @@ h2 { font-size: clamp(30px, 6.4vw, 46px); max-width: 16ch; }
 footer { border-top: 1px solid var(--lijn); padding: 26px 0 34px; font-size: 14.5px; color: var(--grijs); }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: center; }
 footer img { height: 26px; width: auto; }
+footer .zuster { color: var(--inkt); text-decoration: none; border-bottom: 1.5px solid var(--roest); padding-bottom: 1px; }
+footer .zuster:hover { color: var(--roest); }
 
 /* lopende band met doelgroepen, rustig en in papierstijl */
 .band { border-block: 1px solid var(--lijn); background: var(--papier-donker); overflow: hidden; }
