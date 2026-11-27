@@ -4,146 +4,114 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joris maakt het · websites, social media en AI voor ondernemers</title>
-<meta name="description" content="Websites, social media en slimme AI hulp voor ondernemers. Zonder gedoe en zonder vakjargon.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --papier: #F4EFE6;
-    --papier-donker: #EAE2D4;
-    --inkt: #1E1B16;
-    --grijs: #5C554A;
-    --roest: #A8482A;
-    --mos: #4A5A3C;
-    --lijn: #D6CBB8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--papier);
-    color: var(--inkt);
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 18px;
-    line-height: 1.6;
-  }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3, .logo { font-family: "Fraunces", Georgia, serif; line-height: 1.1; }
-
-  /* navigatie */
-  nav { padding: 24px 0; }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-size: 22px; font-weight: 700; color: var(--inkt); text-decoration: none; }
-  .logo span { color: var(--roest); }
-  .menu { display: flex; gap: 24px; }
-  nav a.klein { color: var(--inkt); font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--roest); }
-
-  /* hero */
-  .hero { padding: 72px 0 96px; }
-  .hero h1 { font-size: clamp(44px, 8vw, 88px); font-weight: 700; max-width: 12ch; }
-  .hero h1 em { font-style: normal; color: var(--roest); }
-  .hero p { font-size: 21px; color: var(--grijs); max-width: 34ch; margin: 28px 0 40px; }
-  .knoppen { display: flex; gap: 16px; flex-wrap: wrap; }
-  .knop {
-    display: inline-block; padding: 16px 28px; border-radius: 4px;
-    font-weight: 600; text-decoration: none; font-size: 17px;
-  }
-  .knop.vol { background: var(--inkt); color: var(--papier); }
-  .knop.vol:hover { background: var(--roest); }
-  .knop.rand { border: 2px solid var(--inkt); color: var(--inkt); }
-  .knop.rand:hover { background: var(--inkt); color: var(--papier); }
-
-  /* secties */
-  section { padding: 88px 0; border-top: 1px solid var(--lijn); }
-  .label { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mos); margin-bottom: 16px; }
-  h2 { font-size: clamp(32px, 5vw, 48px); margin-bottom: 40px; max-width: 20ch; }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 12px; }
-  .tags span { background: var(--papier-donker); padding: 10px 18px; border-radius: 999px; font-weight: 500; }
-
-  .diensten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .dienst { background: var(--papier-donker); padding: 32px; border-radius: 6px; }
-  .dienst h3 { font-size: 28px; margin-bottom: 12px; }
-  .dienst p { color: var(--grijs); margin-bottom: 18px; }
-  .dienst ul { list-style: none; }
-  .dienst li { padding: 8px 0; border-top: 1px solid var(--lijn); }
-  .stappen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .stap .nr { font-family: "Fraunces", serif; font-size: 56px; color: var(--roest); line-height: 1; }
-  .stap h3 { font-size: 26px; margin: 12px 0 10px; }
-  .stap p { color: var(--grijs); }
-
-  .lijst { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 48px; list-style: none; }
-  .lijst li { padding-left: 32px; position: relative; }
-  .lijst li::before { content: "✓"; position: absolute; left: 0; color: var(--mos); font-weight: 700; }
-  .lijst strong { display: block; }
-  .lijst span { color: var(--grijs); }
-
-  .over { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
-  .over p + p { margin-top: 18px; }
-  .meer { color: var(--roest); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--roest); }
-  .citaat { font-family: "Fraunces", serif; font-size: 30px; line-height: 1.25; }
-
-  .prijs { background: var(--inkt); color: var(--papier); border-top: none; }
-  .prijs .label { color: #C9B99A; }
-  .prijs p { max-width: 46ch; color: #D8CFBF; font-size: 20px; }
-
-  .contact { text-align: left; }
-  .contact p { color: var(--grijs); max-width: 44ch; margin-bottom: 32px; }
-  .contact .tel { display: block; margin-top: 24px; color: var(--inkt); font-weight: 500; }
-
-  footer { border-top: 1px solid var(--lijn); padding: 32px 0; font-size: 15px; color: var(--grijs); }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-  @media (max-width: 1000px) and (min-width: 761px) {
-    .diensten { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 760px) {
-    body { font-size: 17px; }
-    .hero { padding: 40px 0 64px; }
-    section { padding: 64px 0; }
-    .stappen, .lijst, .over, .diensten { grid-template-columns: 1fr; }
-    .dienst { padding: 28px; }
-    .over { gap: 24px; }
-  }
-</style>
+<meta name="description" content="Websites, social media en slimme AI-hulp voor ondernemers. Zonder gedoe en zonder vakjargon.">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="canonical" href="https://jorissnijdelaar-spec.github.io/Jorismaakthet/">
+<link rel="icon" type="image/svg+xml" href="img/favicon-b.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stijl.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joris maakt het">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Joris maakt het · websites, social media en AI voor ondernemers">
+<meta property="og:description" content="Websites, social media en slimme AI-hulp voor ondernemers. Zonder gedoe en zonder vakjargon.">
+<meta property="og:url" content="https://jorissnijdelaar-spec.github.io/Jorismaakthet/">
+<meta property="og:image" content="https://jorissnijdelaar-spec.github.io/Jorismaakthet/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Joris maakt het: minder gedoe, meer tijd voor je vak.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Joris maakt het · websites, social media en AI voor ondernemers">
+<meta name="twitter:description" content="Websites, social media en slimme AI-hulp voor ondernemers. Zonder gedoe en zonder vakjargon.">
+<meta name="twitter:image" content="https://jorissnijdelaar-spec.github.io/Jorismaakthet/img/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Joris maakt het",
+  "description": "Websites, social media en AI-hulp voor lokale ondernemers, zonder gedoe en zonder vakjargon.",
+  "url": "https://jorissnijdelaar-spec.github.io/Jorismaakthet/",
+  "logo": "https://jorissnijdelaar-spec.github.io/Jorismaakthet/img/logo-b-licht.svg",
+  "image": "https://jorissnijdelaar-spec.github.io/Jorismaakthet/img/og-image.jpg",
+  "telephone": "+31612043951",
+  "email": "Joris_Snijdelaar@hotmail.com",
+  "areaServed": [
+    { "@type": "Place", "name": "Hoenderloo" },
+    { "@type": "Place", "name": "Veluwe" }
+  ],
+  "founder": { "@type": "Person", "name": "Joris Snijdelaar" }
+}
+</script>
+<script src="js/site.js"></script>
 </head>
 <body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
 
-<nav>
+<header class="nav">
   <div class="wrap">
-    <a class="logo" href="#">Joris maakt het<span>.</span></a>
-    <div class="menu"><a class="klein" href="over-mij.html">Over mij</a><a class="klein" href="#contact">Contact</a></div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>Minder gedoe, <em>meer tijd voor je vak.</em></h1>
-    <p>Ik maak websites, help met je social media en kijk waar AI jouw werk makkelijker kan maken. Voor ondernemers die liever met hun vak bezig zijn dan met techniek.</p>
-    <div class="knoppen">
-      <a class="knop vol" href="#contact">Plan een kop koffie</a>
-      <a class="knop rand" href="#werkwijze">Hoe het werkt</a>
-    </div>
+    <a class="merk" href="index.html" aria-label="Joris maakt het, naar de homepage"><img src="img/logo-b-licht.svg" alt="Joris maakt het" width="211" height="32"></a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#recent-werk">Recent werk</a>
+      <a href="over-mij.html">Over mij</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<section>
+<main id="inhoud">
+<section class="hero" aria-labelledby="hero-kop">
   <div class="wrap">
-    <div class="label">Voor wie</div>
-    <h2>Voor de zaak op de hoek.</h2>
-    <div class="tags">
-      <span>Kapper</span><span>Bakker</span><span>Hovenier</span><span>Klusbedrijf</span>
-      <span>Schoonheidssalon</span><span>Lunchroom</span><span>Fietsenmaker</span><span>Zzp'er</span>
+    <div>
+      <p class="ogen reveal">Joris maakt het · Hoenderloo</p>
+      <h1 id="hero-kop" class="reveal">Minder gedoe, <em>meer tijd voor je vak.</em></h1>
+      <p class="intro reveal">Ik maak websites, help met je social media en kijk waar AI jouw werk makkelijker kan maken. Voor ondernemers die liever met hun vak bezig zijn dan met techniek.</p>
+      <div class="knoppen reveal">
+        <a class="knop vol" href="#contact">Plan een kop koffie</a>
+        <a class="knop rand" href="#werkwijze">Hoe het werkt</a>
+      </div>
+    </div>
+    <aside class="label-kaart reveal" aria-label="Wat ik voor je doe">
+      <small>Wat ik voor je doe</small>
+      <ol>
+        <li>Je website</li>
+        <li>Je social media</li>
+        <li>AI in je bedrijf</li>
+      </ol>
+      <p>Vooraf een vaste prijs. Geen verrassingen achteraf.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sectie voorwie" aria-labelledby="k-voorwie">
+  <div class="wrap">
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">01</div>
+      <span class="label">Voor wie</span>
+      <h2 id="k-voorwie">Voor de zaak op de hoek.</h2>
+    </div>
+  </div>
+  <div class="band" role="group" aria-label="Voor wie: kapper, bakker, hovenier, klusbedrijf, schoonheidssalon, lunchroom, fietsenmaker en zzp'er">
+    <div class="baan" aria-hidden="true">
+      <ul><li>Kapper</li><li>Bakker</li><li>Hovenier</li><li>Klusbedrijf</li><li>Schoonheidssalon</li><li>Lunchroom</li><li>Fietsenmaker</li><li>Zzp'er</li></ul>
+      <ul><li>Kapper</li><li>Bakker</li><li>Hovenier</li><li>Klusbedrijf</li><li>Schoonheidssalon</li><li>Lunchroom</li><li>Fietsenmaker</li><li>Zzp'er</li></ul>
     </div>
   </div>
 </section>
 
-<section>
+<section class="sectie" aria-labelledby="k-wat">
   <div class="wrap">
-    <div class="label">Wat ik doe</div>
-    <h2>Drie dingen, allemaal zonder gedoe.</h2>
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">02</div>
+      <span class="label">Wat ik doe</span>
+      <h2 id="k-wat">Drie dingen, allemaal zonder gedoe.</h2>
+    </div>
     <div class="diensten">
-      <div class="dienst">
+      <article class="dienst reveal">
+        <span class="rom" aria-hidden="true">i.</span>
         <h3>Je website</h3>
         <p>Een nette, snelle site waar klanten meteen zien wat je doet en hoe ze je bereiken.</p>
         <ul>
@@ -151,8 +119,9 @@
           <li>Jouw domeinnaam, op jouw naam</li>
           <li>Aanpassingen snel geregeld</li>
         </ul>
-      </div>
-      <div class="dienst">
+      </article>
+      <article class="dienst reveal">
+        <span class="rom" aria-hidden="true">ii.</span>
         <h3>Je social media</h3>
         <p>Geen tijd of zin om te posten? Bij de koffie kijken we samen waar je tegenaan loopt en wat ik voor je kan doen.</p>
         <ul>
@@ -160,8 +129,9 @@
           <li>Hulp precies waar jij die nodig hebt</li>
           <li>Van een paar tips tot het hele beheer</li>
         </ul>
-      </div>
-      <div class="dienst">
+      </article>
+      <article class="dienst reveal">
+        <span class="rom" aria-hidden="true">iii.</span>
         <h3>AI in je bedrijf</h3>
         <p>Ik kijk met je mee waar je tijd verliest aan klusjes die steeds terugkomen. Daar zoeken we samen een slimme oplossing voor.</p>
         <ul>
@@ -169,28 +139,31 @@
           <li>Offertes en mails sneller op papier</li>
           <li>Minder tijd kwijt aan administratie</li>
         </ul>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="werkwijze">
+<section class="sectie" id="werkwijze" aria-labelledby="k-werkwijze">
   <div class="wrap">
-    <div class="label">Werkwijze</div>
-    <h2>Drie stappen, geen gedoe.</h2>
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">03</div>
+      <span class="label">Werkwijze</span>
+      <h2 id="k-werkwijze">Drie stappen, geen gedoe.</h2>
+    </div>
     <div class="stappen">
-      <div class="stap">
-        <div class="nr">1</div>
+      <div class="stap reveal">
+        <span class="getal" aria-hidden="true">1</span>
         <h3>Kennismaken</h3>
         <p>We drinken een kop koffie, bij jou in de zaak of via een videogesprek. Jij vertelt wat je doet en waar je tegenaan loopt.</p>
       </div>
-      <div class="stap">
-        <div class="nr">2</div>
+      <div class="stap reveal">
+        <span class="getal" aria-hidden="true">2</span>
         <h3>Ik bouw</h3>
         <p>Je ziet snel een eerste versie van je site, posts of oplossing. Wat niet bevalt, pas ik aan tot het klopt.</p>
       </div>
-      <div class="stap">
-        <div class="nr">3</div>
+      <div class="stap reveal">
+        <span class="getal" aria-hidden="true">3</span>
         <h3>Aan de slag</h3>
         <p>Je site gaat live, je socials gaan draaien of je gaat werken met je nieuwe hulpmiddel. Ik leg uit hoe alles werkt, in gewone taal.</p>
       </div>
@@ -198,11 +171,14 @@
   </div>
 </section>
 
-<section>
+<section class="sectie" aria-labelledby="k-krijgt">
   <div class="wrap">
-    <div class="label">Een website van mij</div>
-    <h2>Alles wat je nodig hebt. Niks wat je niet nodig hebt.</h2>
-    <ul class="lijst">
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">04</div>
+      <span class="label">Een website van mij</span>
+      <h2 id="k-krijgt">Alles wat je nodig hebt. Niks wat je niet nodig hebt.</h2>
+    </div>
+    <ul class="lijst reveal">
       <li><strong>Werkt op elke telefoon</strong><span>De meeste klanten zoeken je op hun mobiel.</span></li>
       <li><strong>Snel en veilig</strong><span>Geen zwaar systeem dat steeds updates nodig heeft.</span></li>
       <li><strong>Vindbaar opgebouwd</strong><span>Netjes in elkaar gezet, zodat Google snapt wat je doet.</span></li>
@@ -213,44 +189,100 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap over">
-    <div>
-      <div class="label">Over mij</div>
-      <p class="citaat">"Als je het niet simpel kunt uitleggen, snap je het zelf niet goed genoeg."</p>
+<section class="sectie donker" id="recent-werk" aria-labelledby="k-werk">
+  <div class="wrap">
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">05</div>
+      <span class="label">Recent werk</span>
+      <h2 id="k-werk">Zo ziet het eruit.</h2>
     </div>
-    <div>
-      <p>Ik ben Joris. Jarenlang werkte ik in de zorg. Daar leerde ik vooral twee dingen: goed luisteren, en ingewikkelde dingen uitleggen zonder moeilijke woorden.</p>
-      <p>Dat neem ik mee in mijn werk. Veel ondernemers voelen zich bij techneuten een beetje dom. Bij mij hoef je niks van techniek of AI te weten. Jij kent je vak, ik ken het mijne.</p>
-      <p><a class="meer" href="over-mij.html">Lees meer over mij</a></p>
+    <div class="werk-lijst">
+      <article class="werk reveal">
+        <div>
+          <span class="soort">Website · Logistiek</span>
+          <h3>Bulk Handling Netherlands</h3>
+          <p>Een website voor een bureau met ervaren shovel- en kraanmachinisten voor havens, terminals en industrie.</p>
+          <ul class="stat" aria-label="Onderdelen van de website">
+            <li>Diensten</li><li>Werken bij</li><li>Keurmerken</li>
+          </ul>
+        </div>
+        <div class="acties">
+          <a class="meer" href="https://bulkhandlingnetherlands.nl" target="_blank" rel="noopener" aria-label="Bekijk bulkhandlingnetherlands.nl (opent in een nieuw tabblad)">Bekijk de website</a>
+        </div>
+      </article>
+      <article class="werk reveal">
+        <div>
+          <span class="soort">Website · Gouda</span>
+          <h3>Toneelvereniging Het Voetlicht</h3>
+          <p>Een volledig vernieuwde website, met agenda, kaartverkoop en een archief van 29 producties.</p>
+          <ul class="stat" aria-label="Onderdelen van de website">
+            <li>Agenda</li><li>Kaartverkoop</li><li>Archief van 29 producties</li>
+          </ul>
+        </div>
+        <div class="acties">
+          <a class="meer" href="https://toneelvereniginghetvoetlicht.nl" target="_blank" rel="noopener" aria-label="Bekijk toneelvereniginghetvoetlicht.nl (opent in een nieuw tabblad)">Bekijk de website</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="prijs">
-  <div class="wrap">
-    <div class="label">Wat kost het</div>
-    <h2>Vooraf een vaste prijs.</h2>
-    <p>Wat het kost, hangt af van wat je nodig hebt. Na onze kennismaking krijg je een duidelijke prijs. Geen verrassingen achteraf, geen kleine lettertjes.</p>
+<section class="sectie" aria-labelledby="k-over">
+  <div class="wrap over-wrap">
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">06</div>
+      <span class="label">Over mij</span>
+      <h2 id="k-over">Gewoon Joris.</h2>
+    </div>
+    <div class="over">
+      <figure class="foto reveal">
+        <img src="img/foto-joris-800.jpg" srcset="img/foto-joris-480.jpg 480w, img/foto-joris-800.jpg 800w, img/foto-joris-1200.jpg 1200w" sizes="(max-width: 700px) 85vw, 340px" alt="Joris in een bruin geruit jasje" width="800" height="1000" loading="lazy">
+      </figure>
+      <div class="reveal">
+        <p class="citaat">"Als je het niet simpel kunt uitleggen, snap je het zelf niet goed genoeg."</p>
+        <p>Ik ben Joris. Jarenlang werkte ik in de zorg. Daar leerde ik vooral twee dingen: goed luisteren, en ingewikkelde dingen uitleggen zonder moeilijke woorden.</p>
+        <p>Dat neem ik mee in mijn werk. Veel ondernemers voelen zich bij techneuten een beetje dom. Bij mij hoef je niks van techniek of AI te weten. Jij kent je vak, ik ken het mijne.</p>
+        <a class="meer" href="over-mij.html">Lees meer over mij</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section class="sectie prijs donker" aria-labelledby="k-prijs">
   <div class="wrap">
-    <div class="label">Contact</div>
-    <h2>Zin in een kop koffie?</h2>
-    <p>Stuur me een berichtje met je naam, wat voor zaak je hebt en waar ik je mee kan helpen. Ik neem snel contact op.</p>
-    <a class="knop vol" href="mailto:Joris_Snijdelaar@hotmail.com?subject=Kennismaken&body=Mijn%20naam%3A%20%0AMijn%20zaak%3A%20%0AWaar%20ik%20tijd%20aan%20kwijt%20ben%3A%20%0AWanneer%20kun%20je%20me%20bellen%3A%20">Mail Joris</a>
-    <a class="tel" href="tel:+31612043951">Of bel: 06 12 04 39 51</a>
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">07</div>
+      <span class="label">Wat kost het</span>
+      <h2 id="k-prijs">Vooraf een vaste prijs.</h2>
+    </div>
+    <p class="reveal">Wat het kost, hangt af van wat je nodig hebt. Na onze kennismaking krijg je een duidelijke prijs. Geen verrassingen achteraf, geen kleine lettertjes.</p>
   </div>
 </section>
+
+<section class="sectie contact donker" id="contact" aria-labelledby="k-contact">
+  <div class="wrap">
+    <div class="kop reveal">
+      <div class="nr" aria-hidden="true">08</div>
+      <span class="label">Contact</span>
+      <h2 id="k-contact">Zin in een kop koffie?</h2>
+    </div>
+    <div class="reveal">
+      <p>Stuur me een berichtje met je naam, wat voor zaak je hebt en waar ik je mee kan helpen. Ik neem snel contact op.</p>
+      <a class="knop vol" href="mailto:Joris_Snijdelaar@hotmail.com?subject=Kennismaken&body=Mijn%20naam%3A%20%0AMijn%20zaak%3A%20%0AWaar%20ik%20tijd%20aan%20kwijt%20ben%3A%20%0AWanneer%20kun%20je%20me%20bellen%3A%20">Mail Joris</a>
+      <br>
+      <a class="tel" href="tel:+31612043951">Of bel: 06 12 04 39 51</a>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <span>Joris maakt het</span>
+    <img src="img/logo-b-licht.svg" alt="Joris maakt het" width="150" height="22" loading="lazy">
     <span>Deze website gebruikt geen cookies.</span>
+    <!-- LINK COACHINGSITE -->
   </div>
 </footer>
-
 </body>
 </html>
